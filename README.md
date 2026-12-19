@@ -1,89 +1,69 @@
 <div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:312E81,100:06B6D4&height=180&section=header&text=ShopKart%20E-Commerce&fontSize=38&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Multi-Role%20Laravel%2013%20Storefront%20%26%20Sanctum%20REST%20API&descAlignY=62&descSize=15" alt="ShopKart Header" />
+</div>
 
-# ShopKart — Multi-Role E-Commerce Platform
+<div align="center">
 
-A modern, role-based **Laravel 13** e-commerce application featuring dedicated portals for **Super Admin**, **Merchants**, and **Customers**, a clean orange-and-white storefront UI, and **Laravel Sanctum** REST APIs.
-
-[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
-[![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
-[![Sanctum](https://img.shields.io/badge/Auth-Laravel%20Sanctum-FF6B00?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com/docs/sanctum)
-[![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-6366F1?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3+-0F172A?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![Sanctum](https://img.shields.io/badge/Auth-Laravel%20Sanctum-06B6D4?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com/docs/sanctum)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-1E293B?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
 </div>
 
 ---
 
-## Key Features
+## Overview
 
-### Role-Based Access Control (`Super Admin`, `Merchant`, `Customer`)
-- **Super Admin Console**
-  - Manage merchant accounts (create, edit, activate/block, delete)
-  - Directory search, status filtering, and platform-level metrics
-- **Merchant Workspace**
-  - Merchant dashboard with product & inventory overview
-  - Full product CRUD (`index`, `create`, `edit`, `destroy`) with multiple image uploads & primary image selection
-- **Customer Storefront**
-  - Product catalog with search and category browsing
-  - Product detail view with gallery & stock information
-  - Persistent shopping cart (add, update quantity, remove items)
-- **Authentication & Security**
-  - Unified web login & customer registration
-  - Custom `role` middleware protecting each portal
-  - Active/inactive account status enforcement
+**ShopKart** is a production-structured, multi-role e-commerce platform built on **Laravel 13**. It provides isolated workspaces for **Super Admins**, **Merchants**, and **Customers**, backed by custom role middleware and token-based **Laravel Sanctum** REST APIs.
 
 ---
 
-## REST API (Laravel Sanctum)
+## Portals & Capabilities
 
-All API routes are prefixed with `/api` and return JSON (`Accept: application/json`).
+| Role | Portal Capabilities |
+| :--- | :--- |
+| **Super Admin** | Create, edit, activate/block, and delete merchants; search & filter merchant directory; platform metrics |
+| **Merchant** | Merchant analytics dashboard; full product CRUD with multi-image upload & primary image selection |
+| **Customer** | Browse & search storefront catalog; view product galleries & stock; persistent shopping cart |
+
+---
+
+## REST API Endpoints (`/api`)
 
 | Method | Endpoint | Auth | Description |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/register` | Public | Register a new Customer & issue Bearer token |
-| `POST` | `/api/login` | Public | Unified login (Super Admin / Merchant / Customer) |
+| `POST` | `/api/login` | Public | Unified login for Super Admin, Merchant & Customer |
 | `GET` | `/api/me` | `Bearer Token` | Fetch authenticated user profile & role |
 | `GET` | `/api/user` | `Bearer Token` | Alias for authenticated user profile |
-| `POST` | `/api/logout` | `Bearer Token` | Revoke current access token |
+| `POST` | `/api/logout` | `Bearer Token` | Revoke current device access token |
 | `POST` | `/api/logout-all` | `Bearer Token` | Revoke all active tokens across devices |
 
 ---
 
 ## Tech Stack
 
-- **Backend:** PHP 8.3+, Laravel 13, Laravel Sanctum
-- **Frontend:** Blade Templates, Custom Responsive CSS (ShopKart Orange & White UI), Vanilla JS
-- **Database:** MySQL (Production/Local) & SQLite `:memory:` (Automated Feature Tests)
-- **Testing:** PHPUnit 12
+<p>
+  <img src="https://skillicons.dev/icons?i=php,laravel,mysql,html,css,js,git&theme=dark" alt="Tech Stack" />
+</p>
 
 ---
 
 ## Local Setup
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/vishal10812/e-commerce.git
 cd e-commerce
-
-# 2. Install PHP dependencies
 composer install
-
-# 3. Configure environment
 cp .env.example .env
 php artisan key:generate
-
-# 4. Run database migrations & seeders
 php artisan migrate --seed
-
-# 5. Link storage (for product images)
 php artisan storage:link
-
-# 6. Start the development server
 php artisan serve
 ```
 
----
-
-## Running Tests
+### Run Tests
 
 ```bash
 php artisan test
@@ -95,6 +75,6 @@ php artisan test
 
 **Vishal Kumar Pandey** — *Software Developer*
 
-- Portfolio: [vishalkumarpandey.vercel.app](https://vishalkumarpandey.vercel.app/)
-- LinkedIn: [linkedin.com/in/vishal-kumar-pandey-081640261](https://linkedin.com/in/vishal-kumar-pandey-081640261)
-- GitHub: [@vishal10812](https://github.com/vishal10812)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-06B6D4?style=flat-square&logo=vercel&logoColor=white)](https://vishalkumarpandey.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-6366F1?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/vishal-kumar-pandey-081640261)
+[![GitHub](https://img.shields.io/badge/GitHub-vishal10812-0F172A?style=flat-square&logo=github&logoColor=white)](https://github.com/vishal10812)
