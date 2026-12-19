@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# ShopKart — Multi-Role E-Commerce Platform
 
-## About Laravel
+A modern, role-based **Laravel 13** e-commerce application featuring dedicated portals for **Super Admin**, **Merchants**, and **Customers**, a clean orange-and-white storefront UI, and **Laravel Sanctum** REST APIs.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![Sanctum](https://img.shields.io/badge/Auth-Laravel%20Sanctum-FF6B00?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com/docs/sanctum)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+</div>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Key Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Role-Based Access Control (`Super Admin`, `Merchant`, `Customer`)
+- **Super Admin Console**
+  - Manage merchant accounts (create, edit, activate/block, delete)
+  - Directory search, status filtering, and platform-level metrics
+- **Merchant Workspace**
+  - Merchant dashboard with product & inventory overview
+  - Full product CRUD (`index`, `create`, `edit`, `destroy`) with multiple image uploads & primary image selection
+- **Customer Storefront**
+  - Product catalog with search and category browsing
+  - Product detail view with gallery & stock information
+  - Persistent shopping cart (add, update quantity, remove items)
+- **Authentication & Security**
+  - Unified web login & customer registration
+  - Custom `role` middleware protecting each portal
+  - Active/inactive account status enforcement
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## REST API (Laravel Sanctum)
 
-## Agentic Development
+All API routes are prefixed with `/api` and return JSON (`Accept: application/json`).
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/register` | Public | Register a new Customer & issue Bearer token |
+| `POST` | `/api/login` | Public | Unified login (Super Admin / Merchant / Customer) |
+| `GET` | `/api/me` | `Bearer Token` | Fetch authenticated user profile & role |
+| `GET` | `/api/user` | `Bearer Token` | Alias for authenticated user profile |
+| `POST` | `/api/logout` | `Bearer Token` | Revoke current access token |
+| `POST` | `/api/logout-all` | `Bearer Token` | Revoke all active tokens across devices |
+
+---
+
+## Tech Stack
+
+- **Backend:** PHP 8.3+, Laravel 13, Laravel Sanctum
+- **Frontend:** Blade Templates, Custom Responsive CSS (ShopKart Orange & White UI), Vanilla JS
+- **Database:** MySQL (Production/Local) & SQLite `:memory:` (Automated Feature Tests)
+- **Testing:** PHPUnit 12
+
+---
+
+## Local Setup
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone the repository
+git clone https://github.com/vishal10812/e-commerce.git
+cd e-commerce
 
-php artisan boost:install
+# 2. Install PHP dependencies
+composer install
+
+# 3. Configure environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Run database migrations & seeders
+php artisan migrate --seed
+
+# 5. Link storage (for product images)
+php artisan storage:link
+
+# 6. Start the development server
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Running Tests
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Author
 
-## Security Vulnerabilities
+**Vishal Kumar Pandey** — *Software Developer*
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Portfolio: [vishalkumarpandey.vercel.app](https://vishalkumarpandey.vercel.app/)
+- LinkedIn: [linkedin.com/in/vishal-kumar-pandey-081640261](https://linkedin.com/in/vishal-kumar-pandey-081640261)
+- GitHub: [@vishal10812](https://github.com/vishal10812)
