@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_URI} ^/ecommerce/public/
+    RewriteRule ^public/(.*)$ public/$1 [L]
+
+    RewriteRule ^(storage|build|css|js|images|fonts)/(.*)$ public/$1/$2 [L]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^(.*)$ index.php [L]
+</IfModule>
